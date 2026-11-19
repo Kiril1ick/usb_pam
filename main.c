@@ -20,8 +20,8 @@ int main() {
 
     printf("\n=== ТЕКУЩИЕ ПОДКЛЮЧЕННЫЕ УСТРОЙСТВА (Физические) ===\n");
     hash_alg hash_alg;
-    hash_alg.halg = STRIBOG;
-    hash_alg.hsize = KEY512;
+    hash_alg.halg = SHA2;
+    hash_alg.hsize = KEY256;
     hashing_gevices_id(my_cur_list, &hash_alg);
     print_devices(my_cur_list);
     write_config(my_cur_list);

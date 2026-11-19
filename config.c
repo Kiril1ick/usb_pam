@@ -87,7 +87,7 @@ void write_config(node * devices) {
     }
     // --- КОНЕЦ ПРОВЕРКИ И ОБНОВЛЕНИЯ ГЛАВНОГО КОНФИГА ---
 
-    // 3. Запись персонального конфига пользователя (без изменений)
+    // 3. Запись персонального конфига пользователя
     FILE *fd = fopen(buff, "w");
     if (fd == NULL) {
         fprintf(stderr, "ERROR: Can`t open usr.cfg: %s\n", buff);
@@ -153,7 +153,6 @@ node * read_config_to_list(const char *usr_config_path) {
 
     node *allowed_devices_list = NULL; // Изначально список пуст
     char line[1024];
-
     // Построчно читаем usr.config
     while (fgets(line, sizeof(line), fd) != NULL) {
         // Удаляем перенос строки в конце, если он есть

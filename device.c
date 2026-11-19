@@ -112,21 +112,16 @@ void hashing_gevices_id(node * devices, struct hash_alg_t * hash_alg) {
             char *hash = get_hash(temp_buff, hash_alg);
 
             if (hash != NULL) {
-                // Безопасно копируем полученный результат
                 size_t max_to_copy = sizeof(current->device->hash) - 1;
                 strncpy(current->device->hash, hash, max_to_copy);
                 current->device->hash[max_to_copy] = '\0'; 
 
-                // Обязательно освобождаем память, если get_hash выделил её через malloc/strdup
                 free(hash); 
             } else {
                 current->device->hash[0] = '\0';
             }
         }
-        
-        // Переходим к следующему элементу
+
         current = current->next;
     }
-    
-    // Больше никакой free(buff) не нужен, стек очистится сам!
 }
