@@ -24,4 +24,4 @@ void write_config(node * devices);
 
 char * get_user_config(unsigned user_id);
 
-node * read_config_to_list(const char *usr_config_path);
+node * read_config_from_list(const char *usr_config_path);

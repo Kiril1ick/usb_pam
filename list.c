@@ -69,15 +69,25 @@ node * search_in_list(node * list, device * sdev) {
 
     node * tmp = list;
     while (tmp != NULL) {
-        if (tmp->device != NULL && 
-            strcmp(tmp->device->vid, sdev->vid) == 0 &&
-            strcmp(tmp->device->pid, sdev->pid) == 0)
-        {
+        if (tmp->device != NULL && strcmp(tmp->device->hash, sdev->hash) == 0)
             return tmp;
-        }
         
         tmp = tmp->next;
     }
     
+    return NULL;
+}
+
+node * search_by_vid_pid(node * list, device * sdev) {
+    if (list == NULL || sdev == NULL) return NULL;
+    node * tmp = list;
+    while (tmp != NULL) {
+        if (tmp->device != NULL && 
+            strcmp(tmp->device->vid, sdev->vid) == 0 && 
+            strcmp(tmp->device->pid, sdev->pid) == 0) {
+            return tmp;
+        }
+        tmp = tmp->next;
+    }
     return NULL;
 }

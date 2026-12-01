@@ -140,7 +140,7 @@ char * get_user_config(unsigned user_id) {
     return result_path;
 }
 
-node * read_config_to_list(const char *usr_config_path) {
+node * read_config_from_list(const char *usr_config_path) {
     if (usr_config_path == NULL) {
         return NULL;
     }
@@ -157,7 +157,6 @@ node * read_config_to_list(const char *usr_config_path) {
     while (fgets(line, sizeof(line), fd) != NULL) {
         // Удаляем перенос строки в конце, если он есть
         line[strcspn(line, "\n")] = '\0';
-
         // Пропускаем пустые строки
         if (strlen(line) == 0) {
             continue;
@@ -171,7 +170,7 @@ node * read_config_to_list(const char *usr_config_path) {
         }
         memset(dev, 0, sizeof(device));
 
-        // Разбираем строку формата PATH:VID:PID:MANUFACTURER:PRODUCT:SERIAL
+        // Разбираем строку формата HASH:MANUFACTURER:PRODUCT:SERIAL
         int parsed = sscanf(line, "%511[^:]:%127[^:]:%127[^:]:%127[^\n]",
                             dev->hash, dev->manufacturer, dev->product, dev->serial);
 

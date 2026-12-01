@@ -67,7 +67,7 @@ node * init_devices_list() {
         snprintf(full_path, sizeof(full_path), "%s/%s", base_path, entry->d_name);
 
         if (get_usb_device_info(full_path, dev)) {
-            node * old_val = search_in_list(devices_list, dev);
+            node * old_val = search_by_vid_pid(devices_list, dev);
             if(old_val != NULL){
                 free(dev);
                 continue;
